@@ -1,8 +1,10 @@
 # =============================================================================
-# bryanklewis/prometheus-eventhubs-adapter
+# dahknesh232/prometheus-eventhubs-adapter fork of bryanklewis/prometheus-eventhubs-adapter
 #
 # Project:
-#     https://github.com/bryanklewis/prometheus-eventhubs-adapter
+#     https://github.com/dahknesh232/prometheus-eventhubs-adapter
+# Original Project:
+#     https://github.com/dahknesh232/prometheus-eventhubs-adapter
 #
 #
 # =============================================================================
@@ -10,7 +12,15 @@
 # -----------------------------------------------------------------------------
 # Base image
 # -----------------------------------------------------------------------------
-FROM alpine:3.16
+FROM alpine:latest
+
+# -----------------------------------------------------------------------------
+# Update repositories to edge
+# -----------------------------------------------------------------------------
+RUN echo "http://dl-cdn.alpinelinux.org/alpine/edge/community" >> /etc/apk/repositories && \
+echo "http://dl-cdn.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories && \
+apk update && \
+apk upgrade --available
 
 # -----------------------------------------------------------------------------
 # Install system packages
@@ -22,10 +32,10 @@ RUN update-ca-certificates 2>/dev/null || true
 # -----------------------------------------------------------------------------
 # Set image metadata
 # -----------------------------------------------------------------------------
-LABEL name="bryanklewis/prometheus-eventhubs-adapter" \
-      maintainer="Bryan Lewis <dbre@micron.com>" \
-      summary="A Prometheus remote storage adapter for Azure Event Hubs." \
-      description="Uses the remote write features of Prometheus to send samples intended for processing and storage on Azure."
+#LABEL name="bryanklewis/prometheus-eventhubs-adapter" \
+#      maintainer="Bryan Lewis <dbre@micron.com>" \
+#      summary="A Prometheus remote storage adapter for Azure Event Hubs." \
+#      description="Uses the remote write features of Prometheus to send samples intended for processing and storage on Azure."
 
 # -----------------------------------------------------------------------------
 # Stage application
